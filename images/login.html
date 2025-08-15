@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Login</title>
+	<link rel="stylesheet" type="text/css" href="bootstrap/css/bootstrap.min.css">
+</head>
+<body>
+	<div class="container ">
+		<div class="row">
+         	<div class="col-12 mt-5">
+         		<h3 class="text-warning display-5 text-center" style="font-size: 2em;"><strong>Authentifiez-vous!</strong></h3>
+         	</div>
+         </div>
+		<div class="container mt-3 d-flex justify-content-center " style="height: 300px;">
+           <div class=" text-white border-5 border-primary border rounded-5" style="width:35%;">
+           		<div class="row">
+           			<div class="col-12">
+           				<img class="w-25 d-flex" src="images/logo_eifi.png">
+           			</div>
+           		</div>
+           		<form action="exercice.html" method="post" id="MyForm">
+           			<div class="row" style="padding-left:10%; padding-right:10%;">
+	           			<div class="col-12">
+	           				<label class="form-label text-warning">User</label>
+	           				<input type="text" class="form-control" placeholder="e-mail" name="login" id="login" >
+	           				<span  id="myError"></span>
+	           			</div>
+           			</div>
+
+           			<div class="row" style="padding-left:10%; padding-right:10%;">
+	           			<div class="col-12 py-1">
+	           				<label class="form-label text-warning">Passeword</label>
+	           				<input type="password" class="form-control" placeholder="Votre mot de passe " name="psw" id="psw" ><br>
+	           				<span id="myError2"></span>
+	           			</div>
+           			</div>
+           			<div class="row">
+           				<div class="col">
+           					<button type="submit" id="connect" name="connect" class="btn btn-success">Se connecter</button>
+           				</div>
+           			</div>
+           		</form>
+           	</div>
+           </div>
+            
+    	</div>
+	</div>
+	 <script>
+	 	let myForm=document.getElelentById('myForm');
+	 
+	 	myForm.addEventListener('submit', function(e){
+	 		let user = document.getElelentById('login');
+	 		let pass = document.getElelentById('psw');
+	 		let password="12345";
+	 		let myRegex = /^[0-9A-Za-z]+$/;
+
+	 		if(user.value.trim()==""){
+	 			e.preventDefault();
+	 			let myError=document.getElelentById('myError');
+	 			myError.innerHTML="Le champs utisateur est obligatoire.";
+	 			myError.style.color='red';
+	 			
+
+	 		} else if(myRegex.test(user.value)==false){
+	 			let myError=document.getElelentById('myError');
+	 			myError.innerHTML="Caractères non reconnus.";
+	 			myError.style.color='red';
+	 			e.preventDefault();
+	 		} else if (pass.value.trim()==""){
+	 			let myError2=document.getElelentById('myError2');
+	 			myError.innerHTML="Le champs mot de passe est obligatoire.";
+	 			myError.style.color='red';
+	 			e.preventDefault();
+
+	 		}else if(myRegex.test(pass.value)==false){
+	 			let myError2=document.getElelentById('myError2');
+	 			myError2.innerHTML="Caractères non reconnus.";
+	 			myError2.style.color='red';
+	 			e.preventDefault();
+	 		}else if(password.value.trim()==pass.value.trim){
+	 			
+
+	 		}
+	 	});
+	 </script>
+</body>
+</html>
